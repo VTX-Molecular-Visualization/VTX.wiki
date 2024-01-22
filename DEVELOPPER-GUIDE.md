@@ -1,11 +1,5 @@
 ## DEVELOPPER GUIDE
 
-### Package management
-
-#### How to export files into consumer packages build directory
-
-TODO
-
 ### UI
 
 #### How to add a button in the UI
