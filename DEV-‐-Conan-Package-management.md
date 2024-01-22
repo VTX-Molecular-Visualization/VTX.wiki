@@ -10,13 +10,13 @@ package_root_folder/
 ├─ cmake/
 │  ├─ register_directory.cmake
 ├─ CMakeLists.txt
-
 ```
+
 **note** The name of the cmake file has little importance. Make your intentions clear and that'll be great. But if you decide to change the file name, report the changes in every mention of this tutorial.
 
 Into the `register_directory.cmake`, add the following line :
 ```cmake
-register_build_directory_copy("${CMAKE_CURRENT_LIST_DIR}/../path/to/your/folder" "relative/build_dir/path")
+VTX_REGISTER_BUILD_DIRECTORY_COPY("${CMAKE_CURRENT_LIST_DIR}/../path/to/your/folder" "relative/build_dir/path")
 ```
 
 **note** `relative/build_dir/path` refers to the directory tree relative to the build directory of the consumer's package. When the consumer builds, the content of your input folder will be copied in that location.
@@ -48,7 +48,7 @@ Every package that produces an executable binary should consider adding those li
 ```cmake
 find_package(vtx_util CONFIG REQUIRED) # Put it before any other find_package declaration
 # All other find_package call
-copy_directory_data([target_name] $<TARGET_FILE_DIR:[target_name]>) # This line can actually be anywhere after the find_package declarations.
+VTX_COPY_DIRECTORY_DATA([target_name] $<TARGET_FILE_DIR:[target_name]>) # This line can actually be anywhere after the find_package declarations.
 ```
 
 This will ensure data that other package depends upon are actually copied in the build directory for deployment/test. 
