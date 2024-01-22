@@ -51,6 +51,6 @@ find_package(vtx_util CONFIG REQUIRED) # Put it before any other find_package de
 copy_directory_data([target_name] $<TARGET_FILE_DIR:[target_name]>) # This line can actually be anywhere after the find_package declarations.
 ```
 
-This will ensure data that other package depends upon are actually copied in the build directory for deployment/test.
+This will ensure data that other package depends upon are actually copied in the build directory for deployment/test. 
 
 
