@@ -19,7 +19,7 @@ Into the `register_directory.cmake`, add the following line :
 register_build_directory_copy("${CMAKE_CURRENT_LIST_DIR}/../path/to/your/folder" "relative/build_dir/path")
 ```
 
-**note ** `relative/build_dir/path` refers to the directory tree relative to the build directory of the consumer's package. When the consumer builds, the content of your input folder will be copied in that location.
+**note** `relative/build_dir/path` refers to the directory tree relative to the build directory of the consumer's package. When the consumer builds, the content of your input folder will be copied in that location.
 
 ## Add cmake file to package cmake include list
 
@@ -46,9 +46,11 @@ class MyGreatPackage(ConanFile):
 Every package that produces an executable binary should consider adding those lines into its `CMakeLists.txt` : 
 
 ```cmake
-find_package(vtx_util CONFIG REQUIRED)
-copy_directory_data([target_name] $<TARGET_FILE_DIR:[target_name]>)
+find_package(vtx_util CONFIG REQUIRED) # Put it before any other find_package declaration
+# All other find_package call
+copy_directory_data([target_name] $<TARGET_FILE_DIR:[target_name]>) # This line can actually be anywhere after the find_package declarations.
 ```
 
 This will ensure data that other package depends upon are actually copied in the build directory for deployment/test.
+
 
