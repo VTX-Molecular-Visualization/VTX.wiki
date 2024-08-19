@@ -1,4 +1,4 @@
-## Prerequisites
+# Prerequisites
 
 - [Git](https://gitforwindows.org/)
 - [CMake](https://cmake.org/download/)
