@@ -16,7 +16,8 @@ conan profile detect
 
 ## Add custom Conan repository
 
-To save compilation time, some dependencies are automaticaly built by the CI and pushed to a custom Conan repository.  
+To save compilation time, some dependencies are automatically built by the CI and pushed to a custom Conan repository.
+ 
 ```
 conan remote add --insecure cano7782 https://cano7782.odns.fr
 ```
@@ -41,12 +42,13 @@ conan editable add tool/structalign
 conan build app/vtx -b missing -b editable -s compiler.cppstd=20 -s build_type=Release
 ```
 
-**Note** : The first time Conan may compile some external libraries, an assert may fail once and raise an error window that suspend the Conan command. It doesn't mean the build failed, you can safely hit the `Retry` button to resume.
+**Note**: The first time Conan may compile some external libraries, an assert may fail once and raise an error window that suspends the Conan command. It doesn't mean the build failed; you can safely hit the `Retry` button to resume.
+
 
 
 # Customize Conan profile (optional)
 
-Default Conan profile file is located in your system's user folder:  
+The default Conan profile file is located in your system's user folder:
 >.conan2/profiles/
 
 Feel free to edit the default profile or [create a new one](https://docs.conan.io/2/reference/config_files/profiles.html).

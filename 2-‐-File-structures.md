@@ -2,7 +2,7 @@
 
 | Path | Description |
 | - | - |
-| .github/workflows | Github actions yaml files for CI/CD |
+| .github/workflows | GitHub Actions YAML files for CI/CD |
 | app/ | Application packages |
 | lib/ | Custom library packages |
 | tool/ | Tool packages |
