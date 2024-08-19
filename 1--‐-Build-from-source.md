@@ -35,7 +35,7 @@ conan editable add tool/mdprep
 conan editable add tool/structalign
 ```
 
-## Build VTX app
+# Build VTX app
 
 ```
 conan build app/vtx -b missing -b editable -s compiler.cppstd=20 -s build_type=Release
@@ -44,14 +44,14 @@ conan build app/vtx -b missing -b editable -s compiler.cppstd=20 -s build_type=R
 **Note** : The first time Conan may compile some external libraries, an assert may fail once and raise an error window that suspend the Conan command. It doesn't mean the build failed, you can safely hit the `Retry` button to resume.
 
 
-## Customize Conan profile (optional)
+# Customize Conan profile (optional)
 
 Default Conan profile file is located in your system's user folder:  
 >.conan2/profiles/
 
 Feel free to edit the default profile or [create a new one](https://docs.conan.io/2/reference/config_files/profiles.html).
 
-### Custom profile example (Windows)
+## Custom profile example (Windows)
 
 ```
 [settings]
