@@ -79,37 +79,3 @@ Create a separate branch named dev-xxx for each developer, where xxx is the deve
 
 Version number = Major.Minor.Patch
 
-# Notes
-
-- L’amitié n’est pas héritée.
-- Pas possible de faire une forward declaration pour un type utilisé en instanciation via template.
-- Templated class = header only.
-- static à spécifier seulement dans le header.
-- Valeur de paramètre par défaut à spécifier seulement dans le header.
-- [local static variables are thread-safe](https://stackoverflow.com/questions/8102125/is-local-static-variable-initialization-thread-safe-in-c11)
-
-## Notes Valentin
-
-### Forward declaration
-
-> Pas possible de faire une forward declaration pour un type utilisé en instanciation via template (à vérifier).
-> 
-
-Avec cl, si. Il faut vérifié si c’est supporté par les autres compilateurs tho. Voilà comment je fais : 
-
-```cpp
-namespace std
-{
-	template<class T1, class T2, class T3> class basic_string;
-	using string = basic_string<char>;
-	using wstring = basic_string<wchar_t>;
-}
-```
-
-J’ai mis l’exemple de string parce que c’est très utilisé dans les headers et #include <string> mange le temps de compilation parce que s’il est partout, les “compile units” finales font plusieurs centaines de milliers de lignes (même si la plupart du code est ignoré par les header guards ou les #pragma once) et c’est ça qui prend du temps. 
-
-Dans mes projets à pasteur, j’ai écris des headers de déclarations (ex : “std.string.h”) accessible à tout le projet et qui vise à faire les forward déclarations des classes utilisées sans manger le temps de compile ([6-7 lignes au lieux de 10k+ ] * [nb d’include]). L’avantage aussi de cette technique, c’est que lorsque tu include un nouveau header dans ton .cpp, il te suffit de regarder l’en-tête du header (lol) pour voir la liste des includes à mettre. Le résultat escompté, c’est que dans chaque compile unit, il n’y ait qu’une parution de chaque header externe au projet (e.g. : filesystem implique string, et string implique sprintf_s, du coup si tu as besoin de filesystem et de sprintf_s, tu n’a pas besoin d’inclure cstring). Après c’est une optimisation minutieuse qui ne fais pas gagner grand chose mais c’est toujours bon à savoir.
-
-[Note Nico](Conventions%20de%20code%2029a62d99b8304aa6824342f08a399212/Note%20Nico%206c598dad729b4a70afae61849d855ea9.md)
-
-[Type Erasure](Conventions%20de%20code%2029a62d99b8304aa6824342f08a399212/Type%20Erasure%20144f886b1fb148bda3dfb4af21471a9c.md)
