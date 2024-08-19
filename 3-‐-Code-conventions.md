@@ -1,37 +1,25 @@
-# Example
+# Quick example
 
 ```cpp
 // Declare all namespaces inline.
 namespace VTX::Example
 {
     class MyClass
-    {
-        // Static before.
-        // Public/protected/private
+    {          
         public:
-            static Type PUBLIC_STATIC_VAR;
-            static void staticMethod();
-
-        private:
-            static Type _PRIVATE_STATIC_VAR;
-        
-        // Members and methods.
-        public:
-            // Constructor/destructor before.
             MyClass();
             ~MyClass();
-
-            // Then inline.
+           
             inline uint getMyUint() const { return _myUint; }
-
-            // Then methods
-            void myPublicMethod(const uint p_parameter) const;
+            // Parameters starting with "p_".
+            inline void setMyUint( const uint p_parameter ) { _myUint = p_parameter; }
 
         protected:
-            void _myProtectedMethod(const MyType * const p_parameterPtr);
+            void _myProtectedMethod();
 
         private:
-            // Members before methods.
+            // Members before methods, const in uppercase.
+            const float _MY_CONST = 0.f;
             uint _myUint = 0;
             
             void _myPrivateMethod();
@@ -39,78 +27,65 @@ namespace VTX::Example
 }
 ```
 
-# Bonnes pratiques
+# Best practices
 
-## Namespaces et header guards
+## Namespaces and header guards
 
-Le namespace doit suivre l’[arborescence des fichiers](Arborescence%20d%E2%80%99un%20module%203baabbbcc7b540fab8b0c9f8c0f244a3.md) (la classe VTX::Util::Foo::Bar du module Util sera dans le fichier include/util/foo/bar.hpp). Les “header guards” doivent suivre la même nomenclature (__VTX_UTIL_FOO_BAR__ dans cet exemple). Si les namespaces sont très longs, utiliser des “using” localement si besoin. 
+The namespace should follow the file hierarchy (the class VTX::Util::Foo::Bar from the Util packkage will be in the file lib/util/include/util/foo/bar.hpp).
 
-## Répartition des classes/structs/enums
+Header guards should follow the same naming convention (__VTX_UTIL_FOO_BAR__ in this example). If namespaces are very long, you can use using statements locally if needed.
 
-Chaque élément est défini dans son propre fichier avec la nomenclature suivante :
+Ne pas utiliser de "using namespace" en dehors d'une fonction.
 
-- class/struct : FooBar = foo_bar.hpp
-- enum : E_FILE_TYPE = file_type.hpp
+## Code separation
 
-Utiliser des éléments imbriqués seulement s’ils sont protégés ou privés.
+Maximally separate definitions and implementations. Only "inline" and template functions should be implemented directly in the .hpp file.
 
-## Séparation du code
+For utility functions, avoid using a class; instead, declare the functions directly in the namespace (same rule applies: declare in the .hpp and implement in the .cpp).
 
-Découper au maximum les définitions et les implémentations. Seulement les fonctions “inline” sont à implémenter directement dans le fichier .hpp (les fonctions qui ont besoin d’être appelées très souvent, ou les fonctions très basiques comme les accesseurs). Cela permet de réduire le temps de compilation ainsi que la taille de l’exécutable final (et éviter les inclusions circulaires). De la même manière, les fonctions “static” sont à implémenter dans le fichier .cpp (car même sans être “inline”, le compilateur peut décider de le faire quand même).
+In the .cpp file, maintain the same order of implementations as in the header for quicker navigation.
 
-Pour les fonctions utilitaires, ne pas utiliser de classe, mais déclarer les fonctions directement dans le namespace (idem, définition dans le .hpp et implémentation dans le .cpp).
+## Scope
 
-Déclarer les implémentations dans le .cpp en gardant le même ordre que dans le header pour une navigation plus rapide.
+Always use the most restrictive scope.
 
-## Déclarer dans le scope le plus restreint
+Do not use 'using namespace' outside of a function.
 
-Même les “enum” ou les “using”.
+## Parameters
 
-## Paramètres
+Name the parameter in the header only when its purpose is not obvious from the function's context.
 
-Nommer le paramètre dans le header seulement quand son rôle n’est pas déductible à la lecture de la fonction.
+Parameters are always prefixed with "p_".
 
-## Utilisation des “const”
+## Use of "const"
 
-En mettre un maximum (variable, paramètre, valeur de retour de fonction, pointeur const et “class const” (fonction qui ne modifie pas les membres de la classe)).
+Use const as much as possible (for variables, parameters, function return values, pointers, and "class const" (functions that do not modify class members)).
 
-## Pointeurs intelligents
+## Smart pointers
 
-Ne pas utiliser des “new”, privilégier les “smart pointers”. Cependant on peut toujours utiliser des pointeurs “classiques” si nous ne sommes pas propriétaire de la mémoire à ce moment donné.
+Avoid using new; prefer smart pointers instead. However, traditional pointers can still be used if the memory is not owned by the current scope.
 
-## Utilisation des “auto”
+## Use of "auto"
 
-A utiliser seulement quand le type est lisible sans aller voir la définition de la fonction. A privilégier pour les itérateurs qui sont vites illisibles et sources d’erreurs.
+Use auto only when the type is clear without needing to look at the function's definition. It is especially recommended for iterators, which can quickly become unreadable and error-prone.
 
 ## Forward declaration
 
-A utiliser au maximum pour éviter les inclusions circulaires et réduire les temps de compilation. 
+Use forward declaration as much as possible to avoid circular inclusions and reduce compilation times.
 
 ## Versioning
 
-Créer chacun une branche dev-xxx avec xxx le trigramme du nom du développeur (James Patagueule = dev-jpe). La branche dev doit pouvoir compiler en permanence. La branche master est mise à jour seulement à chaque release, avec le tag approprié.
+Create a separate branch named dev-xxx for each developer, where xxx is the developer's initials (e.g., James Patagueule = dev-jpe). The dev branch should always be in a compilable state. The master branch is updated only with each release, accompanied by the appropriate tag.
 
-Numéro de version = Major.Minor.Patch
-
-## Qt forms
-
-Les fichier .ui de Qt doivent être placé dans le dossier assets/qt/forms .
-
-L’include de ces forms doit être fait ainsi : module_name/qt_forms/path_to_form/ui_form.hpp
-
-Par exemple, dans le module VTX_TOOL pour le fichier form_example situé dans assets/qt/forms/example/form_example, il doit être inclus de la manière suivante :
-
-```cpp
-#include “tool/qt_forms/example/ui_form_example.h”
-```
+Version number = Major.Minor.Patch
 
 # Notes
 
 - L’amitié n’est pas héritée.
-- Pas possible de faire une forward declaration pour un type utilisé en instanciation via template (à vérifier).
-- Templated class = header et inline only.
+- Pas possible de faire une forward declaration pour un type utilisé en instanciation via template.
+- Templated class = header only.
 - static à spécifier seulement dans le header.
-- valeur de paramètre par défaut à spécifier seulement dans le header.
+- Valeur de paramètre par défaut à spécifier seulement dans le header.
 - [local static variables are thread-safe](https://stackoverflow.com/questions/8102125/is-local-static-variable-initialization-thread-safe-in-c11)
 
 ## Notes Valentin
