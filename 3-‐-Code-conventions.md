@@ -33,9 +33,9 @@ namespace VTX::Example
 
 The namespace should follow the file hierarchy (the class VTX::Util::Foo::Bar from the Util packkage will be in the file lib/util/include/util/foo/bar.hpp).
 
-Header guards should follow the same naming convention (__VTX_UTIL_FOO_BAR__ in this example). If namespaces are very long, you can use using statements locally if needed.
+Header guards should follow the same naming convention (__VTX_UTIL_FOO_BAR__ in this example). If namespaces are very long, you can use statements locally if needed.
 
-Ne pas utiliser de "using namespace" en dehors d'une fonction.
+
 
 ## Code separation
 
