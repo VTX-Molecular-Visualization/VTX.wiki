@@ -7,6 +7,7 @@
 - [Conan 2](https://conan.io/)
 - [Python 3](https://www.python.org/)
 - C++ 20 compiler
+- [Cuda toolkit](https://developer.nvidia.com/cuda-toolkit) (optional, used for Solvent Excluded Surface computation)
 
 ## Create the default Conan profile
 
