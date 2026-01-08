@@ -20,7 +20,7 @@ conan profile detect
 To save compilation time, some dependencies are automatically built by the CI and pushed to a custom Conan repository.
  
 ```
-conan remote add --insecure cano7782 https://cano7782.odns.fr
+conan remote add vtx https://conan.drugdesign.fr
 ```
 
 ## Set packages in [editable mode](https://docs.conan.io/2/tutorial/developing_packages/editable_packages.html)
