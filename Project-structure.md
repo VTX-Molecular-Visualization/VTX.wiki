@@ -1,4 +1,6 @@
-# Repository main structure
+# Project structure
+
+## Repository main structure
 
 | Path | Description |
 | - | - |
@@ -9,7 +11,7 @@
 
 **An application is an aggregation of libs and tools.** 
 
-# Package structure
+## Package structure
 
 | Path | Description |
 | - | - |

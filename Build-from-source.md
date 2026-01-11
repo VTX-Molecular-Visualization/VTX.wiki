@@ -1,6 +1,8 @@
-# Set up the environment
+# Build from source
 
-## Prerequisites
+## Set up the environment
+
+### Prerequisites
 
 - [Git](https://gitforwindows.org/)
 - [CMake](https://cmake.org/)
@@ -9,13 +11,13 @@
 - C++ 20 compiler
 - [Cuda toolkit](https://developer.nvidia.com/cuda-toolkit) (optional, used for Solvent Excluded Surface computation)
 
-## Create the default Conan profile
+### Create the default Conan profile
 
 ```
 conan profile detect
 ```
 
-## Add custom Conan repository
+### Add custom Conan repository
 
 To save compilation time, some dependencies are automatically built by the CI and pushed to a custom Conan repository.
  
@@ -23,7 +25,7 @@ To save compilation time, some dependencies are automatically built by the CI an
 conan remote add vtx https://conan.drugdesign.fr
 ```
 
-## Set packages in [editable mode](https://docs.conan.io/2/tutorial/developing_packages/editable_packages.html)
+### Set packages in [editable mode](https://docs.conan.io/2/tutorial/developing_packages/editable_packages.html)
 
 ```
 conan editable add lib/app
@@ -37,7 +39,7 @@ conan editable add tool/mdprep
 conan editable add tool/structalign
 ```
 
-# Build VTX app
+## Build VTX app
 
 ```
 conan build app/vtx -b missing -b editable -s compiler.cppstd=20 -s build_type=Release
@@ -47,14 +49,14 @@ conan build app/vtx -b missing -b editable -s compiler.cppstd=20 -s build_type=R
 
 
 
-# Customize Conan profile (optional)
+## Customize Conan profile (optional)
 
 The default Conan profile file is located in your system's user folder:
 >.conan2/profiles/
 
 Feel free to edit the default profile or [create a new one](https://docs.conan.io/2/reference/config_files/profiles.html).
 
-## Custom profile example (Windows)
+### Custom profile example (Windows)
 
 ```
 [settings]
