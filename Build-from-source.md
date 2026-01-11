@@ -13,7 +13,7 @@
 
 ### Create the default Conan profile
 
-```
+```bash
 conan profile detect
 ```
 
@@ -21,13 +21,13 @@ conan profile detect
 
 To save compilation time, some dependencies are automatically built by the CI and pushed to a custom Conan repository.
  
-```
+```bash
 conan remote add vtx https://conan.drugdesign.fr
 ```
 
 ### Set packages in [editable mode](https://docs.conan.io/2/tutorial/developing_packages/editable_packages.html)
 
-```
+```bash
 conan editable add lib/app
 conan editable add lib/core
 conan editable add lib/io
@@ -41,7 +41,7 @@ conan editable add tool/structalign
 
 ## Build VTX app
 
-```
+```bash
 conan build app/vtx -b missing -b editable -s compiler.cppstd=20 -s build_type=Release
 ```
 
@@ -58,7 +58,7 @@ Feel free to edit the default profile or [create a new one](https://docs.conan.i
 
 ### Custom profile example (Windows)
 
-```
+```ini
 [settings]
 arch=x86_64
 # Set default build type to debug.
@@ -77,6 +77,6 @@ tools.cmake.cmaketoolchain:generator=Ninja
 
 This profile will default build in debug mode, with C++20 and using Ninja generator, no more extra parameters are needed:
 
-```
+```bash
 conan build app/vtx -b missing -b editable
 ```
