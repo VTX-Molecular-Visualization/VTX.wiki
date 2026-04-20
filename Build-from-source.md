@@ -8,8 +8,8 @@
 - [CMake](https://cmake.org/)
 - [Conan 2](https://conan.io/)
 - [Python 3](https://www.python.org/)
-- C++ 20 compiler
-- [Cuda toolkit](https://developer.nvidia.com/cuda-toolkit) (optional, used for Solvent Excluded Surface computation)
+- C++20 compiler
+- [CUDA Toolkit](https://developer.nvidia.com/cuda-toolkit) (optional, used for Solvent Excluded Surface computation)
 
 ### Create the default Conan profile
 
@@ -17,15 +17,29 @@
 conan profile detect
 ```
 
-### Add custom Conan repository
+### Add the custom Conan remote
 
 To save compilation time, some dependencies are automatically built by the CI and pushed to a custom Conan repository.
- 
+
 ```bash
 conan remote add vtx https://conan.drugdesign.fr
 ```
 
-### Set packages in [editable mode](https://docs.conan.io/2/tutorial/developing_packages/editable_packages.html)
+## Build VTX
+
+Code is split into several Conan packages under `/lib` and `/tool`. The application in `/app/vtx` consumes these packages as dependencies.
+
+Clone the repository and run the following commands from the repository root.
+
+### Option 1: Development workspace (best for development)
+
+```bash
+conan build dev/ -b missing -s compiler.cppstd=20 -s build_type=Debug
+```
+
+Output folder: `dev/build/Debug/`
+
+### Option 2: Conan [editable mode](https://docs.conan.io/2/tutorial/developing_packages/editable_packages.html)
 
 ```bash
 conan editable add lib/app
@@ -35,24 +49,43 @@ conan editable add lib/python_binding
 conan editable add lib/renderer
 conan editable add lib/ui/qt
 conan editable add lib/util
+conan editable add tool/example
 conan editable add tool/mdprep
-conan editable add tool/structalign
-```
-
-## Build VTX app
-
-```bash
 conan build app/vtx -b missing -b editable -s compiler.cppstd=20 -s build_type=Release
 ```
 
-**Note**: The first time Conan may compile some external libraries, an assert may fail once and raise an error window that suspends the Conan command. It doesn't mean the build failed; you can safely hit the `Retry` button to resume.
+Output folder: `app/vtx/build/Release/`
 
+### Option 3: Conan package
 
+```bash
+conan export lib/app
+conan export lib/core
+conan export lib/io
+conan export lib/python_binding
+conan export lib/renderer
+conan export lib/ui/qt
+conan export lib/util
+conan export tool/example
+conan export tool/mdprep
+conan create app/vtx -b missing -s compiler.cppstd=20 -s build_type=Release
+```
+
+Output folder: `<CONAN_HOME>/p/<cache-hash>/p`
+
+### Linux specific
+
+Conan may require some additional parameters to install needed packages:
+
+```bash
+-c tools.system.package_manager:mode=install -c tools.system.package_manager:sudo=True
+```
 
 ## Customize Conan profile (optional)
 
 The default Conan profile file is located in your system's user folder:
->.conan2/profiles/
+
+`<CONAN_HOME>/profiles/`
 
 Feel free to edit the default profile or [create a new one](https://docs.conan.io/2/reference/config_files/profiles.html).
 
@@ -75,8 +108,4 @@ os=Windows
 tools.cmake.cmaketoolchain:generator=Ninja
 ```
 
-This profile will default build in debug mode, with C++20 and using Ninja generator, no more extra parameters are needed:
-
-```bash
-conan build app/vtx -b missing -b editable
-```
+This profile builds in Debug mode with C++20 and uses the Ninja generator, so no extra command-line parameters are needed.
