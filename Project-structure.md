@@ -6,8 +6,12 @@
 | - | - |
 | .github/workflows | GitHub Actions YAML files for CI/CD |
 | app/ | Application packages |
+| dev/ | Development workspace package used to build the project locally |
 | lib/ | Custom library packages |
+| script/ | Helper scripts for common Conan/package maintenance tasks |
 | tool/ | Tool packages |
+
+Each package is both a Conan package and a CMake project. It contains a `conanfile.py` and a `CMakeLists.txt`.
 
 **An application is an aggregation of libs and tools.** 
 
