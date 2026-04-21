@@ -1,14 +1,17 @@
-# VTX Documentation
+# VTX documentation
 
 VTX is a molecular visualization application focused on interactive exploration, rendering, and analysis of molecular systems.
 
 This wiki gathers user documentation, installation notes, and developer information.
+
+This documentation is an initial version and will be expanded over time.
 
 ## User guide
 
 - [Installation](Installation): download and install VTX on Windows or Linux.
 - [Shortcuts](Shortcuts): keyboard shortcuts and 3D camera controls.
 - [Python API](Python-API): Python scripting interface.
+- [Troubleshooting](Troubleshooting): common checks and bug report information.
 
 ## Developer guide
 
