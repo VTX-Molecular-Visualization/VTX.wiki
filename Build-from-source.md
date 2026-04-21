@@ -71,7 +71,7 @@ conan export tool/mdprep
 conan create app/vtx -b missing -s compiler.cppstd=20 -s build_type=Release
 ```
 
-Output folder: `<CONAN_HOME>/p/<cache-hash>/p`
+Output folder: `<CONAN_HOME>/p/b/<package-cache-id>/p`
 
 ### Linux specific
 
