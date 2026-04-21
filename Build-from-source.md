@@ -81,6 +81,14 @@ Conan may require some additional parameters to install needed packages:
 -c tools.system.package_manager:mode=install -c tools.system.package_manager:sudo=True
 ```
 
+## Daily development workflow
+
+After the first Conan build, regular development can usually be done directly through CMake or your IDE:
+
+- If you only modify existing source files, rebuild normally.
+- If you add, remove, or rename source files, rerun the CMake configure step, then rebuild.
+- Rerun Conan when dependencies, package options, profiles, or Conan recipes change.
+
 ## Customize Conan profile (optional)
 
 The default Conan profile file is located in your system's user folder:
@@ -108,4 +116,6 @@ os=Windows
 tools.cmake.cmaketoolchain:generator=Ninja
 ```
 
-This profile builds in Debug mode with C++20 and uses the Ninja generator, so no extra command-line parameters are needed.
+This profile already enables Debug mode, C++20, and the Ninja generator instead of the default Visual Studio/MSBuild generator. No extra command-line parameters are needed:
+
+`conan build . -b missing`
