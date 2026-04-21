@@ -6,6 +6,8 @@ This wiki gathers user documentation, installation notes, and developer informat
 
 This documentation is an initial version and will be expanded over time.
 
+For a project overview, visit the [VTX website](https://vtx.drugdesign.fr).
+
 ## User guide
 
 - [Installation](Installation): download and install VTX on Windows or Linux.
