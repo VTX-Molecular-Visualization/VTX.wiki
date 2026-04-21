@@ -1,5 +1,7 @@
 # Code conventions
 
+The repository contains a `.clang-format` file at its root. Use it to automatically format C++ code before committing changes.
+
 ## Quick example
 
 ```cpp
