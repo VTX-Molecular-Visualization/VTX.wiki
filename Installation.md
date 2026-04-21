@@ -1,5 +1,7 @@
 # Installation
 
+## Download
+
 Pre-built VTX packages are available from the [latest GitHub release](https://github.com/VTX-Molecular-Visualization/VTX/releases/latest).
 
 Download the package that matches your platform:
