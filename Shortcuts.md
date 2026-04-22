@@ -9,7 +9,8 @@ This page lists the shortcuts currently defined by the Qt application and the co
 | `Ctrl+N` | Create a new project |
 | `Ctrl+D` | Download a structure from a PDB id |
 | `Ctrl+O` | Open a project or molecular file |
-| `Esc` | Quit VTX |
+| `Esc` | Clear selection |
+| `Shift+Esc` | Quit VTX |
 
 ## Camera
 
