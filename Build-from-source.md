@@ -83,13 +83,6 @@ Conan may require some additional parameters to install needed packages:
 
 ## Daily development workflow
 
-The purpose of the `dev` folder is to make VTX code edition easy by using all packages directly. You can use it simply by :
-
-```bash
-cd ./dev
-conan build . -b missing -s compiler.cppstd=20 -s build_type=Debug
-```
-
 After the first Conan build, regular development can usually be done directly through CMake or your IDE:
 
 - If you only modify existing source files, rebuild normally.
