@@ -9,7 +9,7 @@
 | dev/ | Development workspace package used to build the project locally |
 | lib/ | Custom library packages |
 | script/ | Helper scripts for common Conan/package maintenance tasks |
-| tool/ | Tool packages |
+| tool/ | Tool packages (sometimes referred as "plugin") |
 
 Each package is both a Conan package and a CMake project. It contains a `conanfile.py` and a `CMakeLists.txt`.
 
