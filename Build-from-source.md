@@ -108,7 +108,7 @@ compiler=msvc
 # Set default cpp version.
 compiler.cppstd=20
 compiler.runtime=dynamic
-compiler.version=194
+compiler.version=195
 os=Windows
 
 [conf]
