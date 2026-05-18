@@ -21,6 +21,11 @@ chmod +x VTX*.AppImage
 
 For installed packages, VTX stores user data in the system user data location, inside a `VTX` folder.
 
+Examples:
+
+- Windows: `%LOCALAPPDATA%\VTX\`
+- Linux: `~/.local/share/VTX/`
+
 This folder contains:
 
 - `config.ini`: application settings.
@@ -31,6 +36,11 @@ This folder contains:
 - `effects/`: saved graphics configs.
 
 Snapshots are stored separately in the system pictures location, inside `VTX/snapshots/`.
+
+Examples:
+
+- Windows: `%USERPROFILE%\Pictures\VTX\snapshots\`
+- Linux: `~/Pictures/VTX/snapshots/`
 
 On Windows, uninstalling the installed package also removes the VTX user data folder.
 
