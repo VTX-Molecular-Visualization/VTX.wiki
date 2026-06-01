@@ -19,11 +19,14 @@ chmod +x VTX*.AppImage
 
 ### Installed packages
 
-For installed packages, VTX stores user data in the system user data location, inside a `VTX` folder.
+For installed packages, VTX stores application files and user data in separate folders.
+
+On Windows, the installed binary is stored in `%LOCALAPPDATA%\VTX\`.
+User data is stored in the system roaming application data location, inside a `VTX` folder.
 
 Examples:
 
-- Windows: `%LOCALAPPDATA%\VTX\`
+- Windows: `%APPDATA%\VTX\`
 - Linux: `~/.local/share/VTX/`
 
 This folder contains:
