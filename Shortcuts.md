@@ -9,6 +9,7 @@ This page lists the shortcuts currently defined by the Qt application and the co
 | `Ctrl+N` | Create a new project |
 | `Ctrl+D` | Download a structure from a PDB id |
 | `Ctrl+O` | Open a project or molecular file |
+| `L` | Lock or unlock the current selection |
 | `Esc` | Clear selection |
 | `Shift+Esc` | Quit VTX |
 
@@ -44,7 +45,7 @@ The Trackball controller rotates the camera around a target point.
 | `R` / `F` | Orbit vertically around the target |
 | `Q` / `E` | Roll around the view axis |
 | `Shift` while moving | Move faster |
-| `Ctrl` while moving | Move slower |
+| `Alt` while moving | Move slower |
 
 ## Freefly Controller
 
@@ -59,6 +60,6 @@ The Freefly controller moves the camera freely in 3D space.
 | `R` / `F` | Move up or down |
 | `Q` / `E` | Roll the camera |
 | `Shift` while moving | Move faster |
-| `Ctrl` while moving | Move slower |
+| `Alt` while moving | Move slower |
 
 In Freefly mode, middle mouse drag and mouse wheel are currently not used by the controller.
