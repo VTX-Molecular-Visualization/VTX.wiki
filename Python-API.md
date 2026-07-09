@@ -107,16 +107,10 @@ in the python console to be guided through available commands and docstrings.
 
 Returns the visibility state of a system or one of its items.
 
-#### Parameters
+**Parameters**
 
-| Name | Type | Default | Description |
-|---|---|---|---|
-| `systemId` | `int` | required | Identifier of the system to inspect. |
-| `item` | `SYSTEM_ITEM` | `SYSTEM_ITEM.SYSTEM` | Type of system item to inspect. |
-| `index` | `int \| None` | `None` | Index of the item. It is not required when inspecting the whole system. |
+- `systemId: int` — System identifier.
+- `item: SYSTEM_ITEM = SYSTEM_ITEM.SYSTEM` — Type of item to inspect.
+- `index: int | None = None` — Item index; omit it for the whole system.
 
-#### Returns
-
-| Type | Description |
-|---|---|
-| `VISIBLE_STATE` | Current visibility state of the requested system item. |
+**Returns:** `VISIBLE_STATE` — Visibility state of the requested item.
