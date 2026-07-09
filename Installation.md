@@ -31,12 +31,14 @@ Examples:
 
 This folder contains:
 
+- `cache/`: downloaded molecular files.
+- `colors/`: color layout presets.
 - `config.ini`: application settings.
+- `effects/`: graphics config presets.
+- `hdri/`: HDRI environments.
 - `logs/`: application logs.
-- `cache/`: downloaded or generated cache files.
-- `representations/`: saved representation presets.
-- `colors/`: saved color layouts.
-- `effects/`: saved graphics configs.
+- `material/`: material presets.
+- `representations/`: representation presets.
 
 Snapshots are stored separately in the system pictures location, inside `VTX/snapshots/`.
 
