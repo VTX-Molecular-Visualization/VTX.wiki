@@ -4,8 +4,8 @@
 
 | Function | Description |
 |---|---|
-| `addCommand(p_funcName, p_func)` |  |
-| `addSysPath(p_path)` |  |
+| `addCommand(p_funcName, p_func)` | Expose a Python function in the vtx module under the given name. |
+| `addSysPath(p_path)` | Append a folder to sys.path so that its modules can be imported. |
 | `clearSelection()` | Clear the selection of all systems. |
 | `createColorLayoutPreset(name: Optional[str] = None)` | Create a preset with default values. |
 | `createGraphicsConfigPreset(name: Optional[str] = None)` | Create a preset with default values. |

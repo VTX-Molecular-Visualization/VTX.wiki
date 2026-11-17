@@ -16,7 +16,7 @@ The `vtx` module is already imported. `help(vtx)` or `help(vtx.camera)` prints t
 
 ```python
 vtx.download("4hhb")
-system = vtx.getSystems()[-1]
+system = vtx.getSystem("4hhb")
 
 chain = system.getChain(0)
 chain.setRepresentation("Sticks")
