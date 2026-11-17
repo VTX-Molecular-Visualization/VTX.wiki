@@ -12,8 +12,18 @@ For a project overview, visit the [VTX website](https://vtx.drugdesign.fr).
 
 - [Installation](Installation): download and install VTX on Windows or Linux.
 - [Shortcuts](Shortcuts): keyboard shortcuts and 3D camera controls.
-- [Python API](Python-API): Python scripting interface, conventions and full reference.
 - [Troubleshooting](Troubleshooting): common checks and bug report information.
+
+## Python API
+
+- [Overview](Python-API): running scripts, quick start and conventions.
+- [Functions](Python-API-Functions): module functions, `vtx.camera` and `vtx.selection`.
+- [Systems and topology](Python-API-Systems): systems, chains, residues, atoms, bonds, categories and their collections.
+- [Selection](Python-API-Selection): current selection.
+- [Camera](Python-API-Camera): camera and viewpoints.
+- [Trajectory](Python-API-Trajectory): trajectory playback and frames.
+- [Presets and colors](Python-API-Presets): representation, color layout and graphics presets, color schemes.
+- [Base types](Python-API-Types): vectors, quaternions, colors, ranges and bounding boxes.
 
 ## Developer guide
 
