@@ -12,7 +12,7 @@ For a project overview, visit the [VTX website](https://vtx.drugdesign.fr).
 
 - [Installation](Installation): download and install VTX on Windows or Linux.
 - [Shortcuts](Shortcuts): keyboard shortcuts and 3D camera controls.
-- [Python API](Python-API): Python scripting interface.
+- [Python API](Python-API): Python scripting interface, conventions and full reference.
 - [Troubleshooting](Troubleshooting): common checks and bug report information.
 
 ## Developer guide
