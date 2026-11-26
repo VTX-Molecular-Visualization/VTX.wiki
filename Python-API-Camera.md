@@ -14,6 +14,7 @@ Scene camera, available as vtx.camera. Durations are in milliseconds; a positive
 | `getViewpoints() -> list[Viewpoint]` | Return all viewpoints. |
 | `isOrthographic() -> bool` | Whether the projection is orthographic. |
 | `isPerspective() -> bool` | Whether the projection is perspective. |
+| `lookAt(target: Vec3f)` | Rotate the camera to look at a point in world space. |
 | `nearClip: float` *(read-only)* | Near clipping distance. |
 | `orient(duration: float = 0.0)` | Frame the selection in the view, or the whole scene if nothing is selected. |
 | `orient(target: AABB, duration: float = 0.0)` | Frame a bounding box in the view. |
