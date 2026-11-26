@@ -46,4 +46,4 @@ vtx.makeSnapshot(filename="hemoglobin")
 | [Presets and colors](Python-API-Presets) | Representation, color layout and graphics presets, color schemes |
 | [Base types](Python-API-Types) | Vectors, quaternions, colors, ranges and bounding boxes |
 
-The reference pages are generated from the VTX docstrings by `script/python_api_doc.py`. Do not edit them by hand: update the docstrings and run the script again.
+Generated from the VTX docstrings by `script/python_api_doc.py`.
