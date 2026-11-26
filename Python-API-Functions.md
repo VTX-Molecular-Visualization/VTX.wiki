@@ -9,7 +9,7 @@
 | `createGraphicsConfigPreset(name: Optional[str] = None)` | Create a preset with default values. |
 | `createRepresentationPreset(name: Optional[str] = None)` | Create a preset with default values. |
 | `deleteSystemSelected()` | Delete the selected systems. |
-| `download(systemId: str)` | Download a system from the RCSB PDB and wait until it is loaded. Raises ValueError for an invalid identifier. |
+| `download(systemId: str, force: bool = False)` | Load a system from the RCSB PDB and wait until it is loaded. The cached copy is used if it exists, unless force is true. Raises ValueError for an invalid identifier. |
 | `getColorLayoutPreset(name: str) -> ColorLayoutPreset` | Return a preset by name. Raises ValueError if not found. |
 | `getColorLayoutPresets() -> list[ColorLayoutPreset]` | Return all presets of this type. |
 | `getGraphicsConfigPreset(name: str) -> GraphicsConfigPreset` | Return a preset by name. Raises ValueError if not found. |
@@ -25,7 +25,7 @@
 | `openFile(path: str)` | Load a molecular system file and wait until it is loaded. |
 | `quit()` | Quit the application. |
 | `runScript(path: str)` | Run a Python script file. Raises ValueError if the script fails. |
-| `selectAll()` | Select all systems. |
+| `selectAll()` | Select all visible atoms of all systems. |
 | `setResolution(width: int, height: int)` | Set the renderer resolution in pixels. Raises ValueError if zero. |
 | `showAll()` | Show all systems. |
 

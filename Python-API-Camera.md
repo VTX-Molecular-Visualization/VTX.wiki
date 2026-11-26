@@ -63,5 +63,5 @@ Saved camera viewpoint.
 
 Camera projection mode.
 
-Values: `PERSPECTIVE`, `ORTHOGRAPHIC`, `COUNT`
+Values: `PERSPECTIVE`, `ORTHOGRAPHIC`
 

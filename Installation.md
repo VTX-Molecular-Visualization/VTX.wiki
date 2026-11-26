@@ -35,9 +35,9 @@ This folder contains:
 - `colors/`: color layout presets.
 - `config.ini`: application settings.
 - `effects/`: graphics config presets.
-- `hdri/`: HDRI environments.
+- `hdris/`: HDRI environments.
 - `logs/`: application logs.
-- `material/`: material presets.
+- `materials/`: material presets.
 - `representations/`: representation presets.
 
 Snapshots are stored separately in the system pictures location, inside `VTX/snapshots/`.

@@ -281,7 +281,7 @@ Values: `NONE`, `PARTIAL`, `FULL`
 
 Chemical element.
 
-Values: `UNKNOWN`, `A_H`, `A_HE`, `A_LI`, `A_BE`, `A_B`, `A_C`, `A_N`, `A_O`, `A_F`, `A_NE`, `A_NA`, `A_MG`, `A_AL`, `A_SI`, `A_P`, `A_S`, `A_CL`, `A_AR`, `A_K`, `A_CA`, `A_SC`, `A_TI`, `A_V`, `A_CR`, `A_MN`, `A_FE`, `A_CO`, `A_NI`, `A_CU`, `A_ZN`, `A_GA`, `A_GE`, `A_AS`, `A_SE`, `A_BR`, `A_KR`, `A_RB`, `A_SR`, `A_Y`, `A_ZR`, `A_NB`, `A_MO`, `A_TC`, `A_RU`, `A_RH`, `A_PD`, `A_AG`, `A_CD`, `A_IN`, `A_SN`, `A_SB`, `A_TE`, `A_I`, `A_XE`, `A_CS`, `A_BA`, `A_LA`, `A_CE`, `A_PR`, `A_ND`, `A_PM`, `A_SM`, `A_EU`, `A_GD`, `A_TB`, `A_DY`, `A_HO`, `A_ER`, `A_TM`, `A_YB`, `A_LU`, `A_HF`, `A_TA`, `A_W`, `A_RE`, `A_OS`, `A_IR`, `A_PT`, `A_AU`, `A_HG`, `A_TL`, `A_PB`, `A_BI`, `A_PO`, `A_AT`, `A_RN`, `A_FR`, `A_RA`, `A_AC`, `A_TH`, `A_PA`, `A_U`, `A_NP`, `A_PU`, `A_AM`, `A_CM`, `A_BK`, `A_CF`, `A_ES`, `A_FM`, `A_MD`, `A_NO`, `A_LR`, `A_RF`, `A_DD`, `A_SG`, `A_BHJ`, `A_HS`, `A_MT`, `A_DS`, `A_RG`, `A_UUB`, `A_UUT`, `A_UUQ`, `A_UUP`, `A_UUH`, `A_UUS`, `A_UUO`, `COUNT`
+Values: `UNKNOWN`, `H`, `HE`, `LI`, `BE`, `B`, `C`, `N`, `O`, `F`, `NE`, `NA`, `MG`, `AL`, `SI`, `P`, `S`, `CL`, `AR`, `K`, `CA`, `SC`, `TI`, `V`, `CR`, `MN`, `FE`, `CO`, `NI`, `CU`, `ZN`, `GA`, `GE`, `AS`, `SE`, `BR`, `KR`, `RB`, `SR`, `Y`, `ZR`, `NB`, `MO`, `TC`, `RU`, `RH`, `PD`, `AG`, `CD`, `IN`, `SN`, `SB`, `TE`, `I`, `XE`, `CS`, `BA`, `LA`, `CE`, `PR`, `ND`, `PM`, `SM`, `EU`, `GD`, `TB`, `DY`, `HO`, `ER`, `TM`, `YB`, `LU`, `HF`, `TA`, `W`, `RE`, `OS`, `IR`, `PT`, `AU`, `HG`, `TL`, `PB`, `BI`, `PO`, `AT`, `RN`, `FR`, `RA`, `AC`, `TH`, `PA`, `U`, `NP`, `PU`, `AM`, `CM`, `BK`, `CF`, `ES`, `FM`, `MD`, `NO`, `LR`, `RF`, `DB`, `SG`, `BH`, `HS`, `MT`, `DS`, `RG`, `UUB`, `UUT`, `UUQ`, `UUP`, `UUH`, `UUS`, `UUO`
 
 ## ATOM_TYPE
 
@@ -293,5 +293,5 @@ Values: `NORMAL`, `SOLVENT`, `ION`
 
 Residue type.
 
-Values: `UNKNOWN`, `ALA`, `ARG`, `ASN`, `ASP`, `CYS`, `GLN`, `GLU`, `GLY`, `HIS`, `ILE`, `LEU`, `LYS`, `MET`, `PHE`, `PRO`, `SER`, `THR`, `TRP`, `TYR`, `VAL`, `SEC`, `PYL`, `ASX`, `GLX`, `C`, `G`, `A`, `U`, `I`, `T`, `DC`, `DG`, `DA`, `DU`, `DT`, `DI`, `WAT`, `HOH`, `SOL`, `COUNT`
+Values: `UNKNOWN`, `ALA`, `ARG`, `ASN`, `ASP`, `CYS`, `GLN`, `GLU`, `GLY`, `HIS`, `ILE`, `LEU`, `LYS`, `MET`, `PHE`, `PRO`, `SER`, `THR`, `TRP`, `TYR`, `VAL`, `SEC`, `PYL`, `ASX`, `GLX`, `C`, `G`, `A`, `U`, `I`, `T`, `DC`, `DG`, `DA`, `DU`, `DT`, `DI`, `WAT`, `HOH`, `SOL`
 

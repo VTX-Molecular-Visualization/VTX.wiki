@@ -8,12 +8,15 @@ Current selection, available as vtx.selection.
 
 | Member | Description |
 |---|---|
+| `extend(distance: float)` | Add to the selection all visible atoms within the given distance (angstrom) of a selected atom. For a positive distance, hidden selected atoms are unselected first and only visible selected atoms are used as seeds. Does nothing if the distance is zero. Raises ValueError if the distance is negative or not finite. |
+| `extendToResidue()` | Add to the selection all visible atoms of the residues containing a selected atom. Hidden selected atoms are unselected first and only visible selected atoms are used as seeds. |
 | `getAtoms(system: System) -> AtomCollection` | Return the selected atoms of a system. |
 | `getCategories(system: System) -> CategoryCollection` | Return the categories with at least one selected atom. |
 | `getChains(system: System) -> ChainCollection` | Return the chains with at least one selected atom. |
 | `getResidues(system: System) -> ResidueCollection` | Return the residues with at least one selected atom. |
 | `getSystems() -> list[System]` | Return the systems with a selection. |
 | `hide()` | Hide the selection. |
+| `invert()` | Invert the selection among visible atoms. Hidden atoms end up unselected. |
 | `isEmpty(system: System) -> bool` | Whether nothing is selected in a system. |
 | `setColorScheme(scheme: COLOR_SCHEME, colorIndex: Optional[int] = None)` | Set the color scheme of the selection. A color index is required for custom schemes. |
 | `setRepresentation(name: str)` | Apply a representation preset by name to the selection. |

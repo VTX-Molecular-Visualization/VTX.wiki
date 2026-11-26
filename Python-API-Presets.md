@@ -10,7 +10,6 @@ Handle to a named preset.
 |---|---|
 | `apply()` | Apply the preset to the scene, or to all systems for representations. |
 | `cylinderColorBlending: bool` | Whether cylinder colors blend between atoms. |
-| `delete()` | Delete the preset. |
 | `duplicate(name: Optional[str] = None)` | Duplicate the preset, with an optional name for the copy. |
 | `hasCylinder: bool` | Whether bonds are drawn as cylinders. |
 | `hasRibbon: bool` | Whether secondary structure is drawn as ribbons. |
@@ -35,7 +34,6 @@ Handle to a named preset.
 | `apply()` | Apply the preset to the scene, or to all systems for representations. |
 | `colorCount: int` *(read-only)* | Number of colors. |
 | `colors: list[Rgba]` | All colors of the layout. |
-| `delete()` | Delete the preset. |
 | `duplicate(name: Optional[str] = None)` | Duplicate the preset, with an optional name for the copy. |
 | `getColor(index: int) -> Rgba` | Return a color by index. Raises IndexError if out of range. |
 | `name: str` *(read-only)* | Preset name. |
@@ -75,7 +73,6 @@ Handle to a named preset.
 | `crtRatio: float` | Scanline density. |
 | `crtVignetteIntensity: float` | Vignette intensity. |
 | `crtVignetteRoundness: float` | Vignette roundness. |
-| `delete()` | Delete the preset. |
 | `duplicate(name: Optional[str] = None)` | Duplicate the preset, with an optional name for the copy. |
 | `environmentPath: Optional[str]` | Environment map file path, or None. |
 | `environmentRotation: float` | Environment map rotation in radians. |
@@ -117,7 +114,7 @@ Values: `STRUCTURE`, `CHAIN`, `RESIDUE`, `CUSTOM`
 
 Named color indices of a color layout.
 
-Values: `ATOM_UNKNOWN`, `ATOM_H`, `ATOM_HE`, `ATOM_LI`, `ATOM_BE`, `ATOM_B`, `ATOM_C`, `ATOM_N`, `ATOM_O`, `ATOM_F`, `ATOM_NE`, `ATOM_NA`, `ATOM_MG`, `ATOM_AL`, `ATOM_SI`, `ATOM_P`, `ATOM_S`, `ATOM_CL`, `ATOM_AR`, `ATOM_K`, `ATOM_CA`, `ATOM_SC`, `ATOM_TI`, `ATOM_V`, `ATOM_CR`, `ATOM_MN`, `ATOM_FE`, `ATOM_CO`, `ATOM_NI`, `ATOM_CU`, `ATOM_ZN`, `ATOM_GA`, `ATOM_GE`, `ATOM_AS`, `ATOM_SE`, `ATOM_BR`, `ATOM_KR`, `ATOM_RB`, `ATOM_SR`, `ATOM_Y`, `ATOM_ZR`, `ATOM_NB`, `ATOM_MO`, `ATOM_TC`, `ATOM_RU`, `ATOM_RH`, `ATOM_PD`, `ATOM_AG`, `ATOM_CD`, `ATOM_IN`, `ATOM_SN`, `ATOM_SB`, `ATOM_TE`, `ATOM_I`, `ATOM_XE`, `ATOM_CS`, `ATOM_BA`, `ATOM_LA`, `ATOM_CE`, `ATOM_PR`, `ATOM_ND`, `ATOM_PM`, `ATOM_SM`, `ATOM_EU`, `ATOM_GD`, `ATOM_TB`, `ATOM_DY`, `ATOM_HO`, `ATOM_ER`, `ATOM_TM`, `ATOM_YB`, `ATOM_LU`, `ATOM_HF`, `ATOM_TA`, `ATOM_W`, `ATOM_RE`, `ATOM_OS`, `ATOM_IR`, `ATOM_PT`, `ATOM_AU`, `ATOM_HG`, `ATOM_TL`, `ATOM_PB`, `ATOM_BI`, `ATOM_PO`, `ATOM_AT`, `ATOM_RN`, `ATOM_FR`, `ATOM_RA`, `ATOM_AC`, `ATOM_TH`, `ATOM_PA`, `ATOM_U`, `ATOM_NP`, `ATOM_PU`, `ATOM_AM`, `ATOM_CM`, `ATOM_BK`, `ATOM_CF`, `ATOM_ES`, `ATOM_FM`, `ATOM_MD`, `ATOM_NO`, `ATOM_LR`, `ATOM_RF`, `ATOM_DD`, `ATOM_SG`, `ATOM_BHJ`, `ATOM_HS`, `ATOM_MT`, `ATOM_DS`, `ATOM_RG`, `ATOM_UUB`, `ATOM_UUT`, `ATOM_UUQ`, `ATOM_UUP`, `ATOM_UUH`, `ATOM_UUS`, `ATOM_UUO`, `RESIDUE_UNKNOWN`, `RESIDUE_ALA`, `RESIDUE_ARG`, `RESIDUE_ASN`, `RESIDUE_ASP`, `RESIDUE_CYS`, `RESIDUE_GLN`
+Values: `ATOM_UNKNOWN`, `ATOM_H`, `ATOM_HE`, `ATOM_LI`, `ATOM_BE`, `ATOM_B`, `ATOM_C`, `ATOM_N`, `ATOM_O`, `ATOM_F`, `ATOM_NE`, `ATOM_NA`, `ATOM_MG`, `ATOM_AL`, `ATOM_SI`, `ATOM_P`, `ATOM_S`, `ATOM_CL`, `ATOM_AR`, `ATOM_K`, `ATOM_CA`, `ATOM_SC`, `ATOM_TI`, `ATOM_V`, `ATOM_CR`, `ATOM_MN`, `ATOM_FE`, `ATOM_CO`, `ATOM_NI`, `ATOM_CU`, `ATOM_ZN`, `ATOM_GA`, `ATOM_GE`, `ATOM_AS`, `ATOM_SE`, `ATOM_BR`, `ATOM_KR`, `ATOM_RB`, `ATOM_SR`, `ATOM_Y`, `ATOM_ZR`, `ATOM_NB`, `ATOM_MO`, `ATOM_TC`, `ATOM_RU`, `ATOM_RH`, `ATOM_PD`, `ATOM_AG`, `ATOM_CD`, `ATOM_IN`, `ATOM_SN`, `ATOM_SB`, `ATOM_TE`, `ATOM_I`, `ATOM_XE`, `ATOM_CS`, `ATOM_BA`, `ATOM_LA`, `ATOM_CE`, `ATOM_PR`, `ATOM_ND`, `ATOM_PM`, `ATOM_SM`, `ATOM_EU`, `ATOM_GD`, `ATOM_TB`, `ATOM_DY`, `ATOM_HO`, `ATOM_ER`, `ATOM_TM`, `ATOM_YB`, `ATOM_LU`, `ATOM_HF`, `ATOM_TA`, `ATOM_W`, `ATOM_RE`, `ATOM_OS`, `ATOM_IR`, `ATOM_PT`, `ATOM_AU`, `ATOM_HG`, `ATOM_TL`, `ATOM_PB`, `ATOM_BI`, `ATOM_PO`, `ATOM_AT`, `ATOM_RN`, `ATOM_FR`, `ATOM_RA`, `ATOM_AC`, `ATOM_TH`, `ATOM_PA`, `ATOM_U`, `ATOM_NP`, `ATOM_PU`, `ATOM_AM`, `ATOM_CM`, `ATOM_BK`, `ATOM_CF`, `ATOM_ES`, `ATOM_FM`, `ATOM_MD`, `ATOM_NO`, `ATOM_LR`, `ATOM_RF`, `ATOM_DB`, `ATOM_SG`, `ATOM_BH`, `ATOM_HS`, `ATOM_MT`, `ATOM_DS`, `ATOM_RG`, `ATOM_UUB`, `ATOM_UUT`, `ATOM_UUQ`, `ATOM_UUP`, `ATOM_UUH`, `ATOM_UUS`, `ATOM_UUO`, `RESIDUE_UNKNOWN`, `RESIDUE_ALA`, `RESIDUE_ARG`, `RESIDUE_ASN`, `RESIDUE_ASP`, `RESIDUE_CYS`, `RESIDUE_GLN`
 
 ## SES_COMPUTE_MODE
 
@@ -129,23 +126,23 @@ Values: `_entt_enum_as_bitmask`, `POLYMER`, `CARBOHYDRATE`, `LIGAND`, `OTHERS`, 
 
 Shading mode.
 
-Values: `DIFFUSE`, `GLOSSY`, `TOON`, `FLAT`, `PBR`, `COUNT`
+Values: `DIFFUSE`, `GLOSSY`, `TOON`, `FLAT`, `PBR`
 
 ## BACKGROUND_MODE
 
 Background mode.
 
-Values: `COLOR`, `ENVIRONMENT`, `COUNT`
+Values: `COLOR`, `ENVIRONMENT`
 
 ## SSAO_METHOD
 
 Ambient occlusion method.
 
-Values: `SSAO`, `SSAO_LINE`, `SAO`, `BMGTAO`, `HBAO`, `COUNT`
+Values: `SSAO`, `SSAO_LINE`, `SAO`, `BMGTAO`, `HBAO`
 
 ## TONE_MAPPING
 
 Tone mapping operator.
 
-Values: `NONE`, `LDR`, `REINHARD`, `ACES`, `UNCHARTED`, `COUNT`
+Values: `NONE`, `LDR`, `REINHARD`, `ACES`, `UNCHARTED`
 
